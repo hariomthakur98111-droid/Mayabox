@@ -12,10 +12,40 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: unzip MayaBox.zip
+      - name: Arrange files
+        run: |
+          M=app/src/main
+          mkdir -p $M/java/com/maya/box $M/assets $M/res/xml $M/res/layout $M/res/drawable
+          cp AndroidManifest.xml $M/
+          cp MainActivity.java PhotoWidget.java $M/java/com/maya/box/
+          cp index.html app.js $M/assets/
+          cp widget_info.xml $M/res/xml/
+          cp widget.xml $M/res/layout/
+          cp icon.xml scene.xml $M/res/drawable/
+          cat > settings.gradle <<'END'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          include ':app'
+          END
+          cat > build.gradle <<'END'
+          plugins { id 'com.android.application' version '8.5.2' apply false }
+          END
+          cat > app/build.gradle <<'END'
+          plugins { id 'com.android.application' }
+          android {
+              namespace 'com.maya.box'
+              compileSdk 34
+              defaultConfig {
+                  applicationId 'com.maya.box'
+                  minSdk 28
+                  targetSdk 34
+                  versionCode 1
+                  versionName '1.0'
+              }
+          }
+          END
       - run: gradle assembleDebug
-        working-directory: mayabox
       - uses: actions/upload-artifact@v4
         with:
           name: MayaBox-apk
-          path: mayabox/app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
