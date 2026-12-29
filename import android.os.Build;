@@ -1,0 +1,28 @@
+@JavascriptInterface
+public void addWidget() {
+    runOnUiThread(new Runnable() {
+        @Override
+        public void run() {
+
+            if (Build.VERSION.SDK_INT >= 26) {
+
+                AppWidgetManager m =
+                    AppWidgetManager.getInstance(MainActivity.this);
+
+                ComponentName c =
+                    new ComponentName(MainActivity.this, PhotoWidget.class);
+
+                if (!m.isRequestPinAppWidgetSupported()
+                    || !m.requestPinAppWidget(c, null, null)) {
+
+                    toast("Long-press your home screen, tap Widgets, then Photo Widget");
+                }
+
+            } else {
+
+                toast("Long-press your home screen, tap Widgets, then Photo Widget");
+
+            }
+        }
+    });
+}
