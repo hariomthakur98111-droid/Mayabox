@@ -38,11 +38,12 @@ jobs:
               namespace 'com.maya.box'
               compileSdk 34
               defaultConfig {
-                  applicationId 'com.maya.box'
-                  minSdk 28
-                  targetSdk 34
-                  versionCode 1
-                  versionName '1.0'
+    applicationId 'com.maya.box'
+    minSdk 24
+    targetSdk 34
+    versionCode 2
+    versionName '1.1'
+}
               }
           }
           END
