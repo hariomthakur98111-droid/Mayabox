@@ -28,22 +28,18 @@ jobs:
           dependencyResolutionManagement { repositories { google(); mavenCentral() } }
           include ':app'
           END
-          cat > build.gradle <<'END'
-          plugins { id 'com.android.application' version '8.5.2' apply false }
-          END
-          cat > app/build.gradle <<'END'
+                    cat > app/build.gradle <<'END'
           plugins { id 'com.android.application' }
           android {
-              signingConfigs { debug { storeFile file('../maya.p12'); storePassword '84253a613d047aa90468873e'; keyAlias 'maya'; keyPassword '84253a613d047aa90468873e' } }
               namespace 'com.maya.box'
               compileSdk 34
+
               defaultConfig {
-    applicationId 'com.maya.box'
-    minSdk 24
-    targetSdk 34
-    versionCode 2
-    versionName '1.1'
-}
+                  applicationId 'com.maya.box'
+                  minSdk 24
+                  targetSdk 34
+                  versionCode 2
+                  versionName '1.1'
               }
           }
           END
