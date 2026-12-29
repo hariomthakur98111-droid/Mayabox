@@ -30,15 +30,14 @@ nav button.on{background:linear-gradient(#ff6b92,#e01e5a);color:#fff;box-shadow:
 <div id="lock" class="card"><b id="lt"></b><input id="lp" type="password" placeholder="Password"><button id="lb">Unlock</button></div>
 <div id="app" style="display:none">
 <section id="home" class="on"><div class="card" style="text-align:center"><button id="see">See photo</button></div></section>
-<section id="send"><div class="card"><b>Send a photo</b><p>It disappears after 1 hour.</p><label class="btn"><span id="pn">Choose photo</span><input id="pic" type="file" accept="image/*" hidden></label><button id="sendBtn">Send</button></div></section>
-<section id="letter"><div class="card"><b>Letter</b><textarea id="text" rows="6" placeholder="Write your letter"></textarea><button id="letterBtn">Send letter</button></div><div id="list"></div></section>
-<section id="set"><div class="card"><b>Settings</b>
-<label class="btn">Change widget photo<input id="decoy" type="file" accept="image/*" hidden></label>
-<label>Your place</label><input id="mine" list="places"><datalist id="places"></datalist>
-<label>Firebase Web API key</label><input id="key"><label>Database URL</label><input id="db" placeholder="https://...">
-<label>Your email</label><input id="email" type="email"><label>Your login password</label><input id="epw" type="password">
-<label>Partner's User UID</label><input id="puid">
-<label>New app password (optional)</label><input id="pw" type="password"><button id="saveBtn">Save</button></div></section>
+<section id="send"><div class="card"><b>Send a photo</b><p>It disappears after 1 hour.</p><img id="prev" alt="" style="display:none"><button id="cam">Open camera</button><button id="sendBtn">Send</button></div></section>
+<section id="letter"><div class="card"><b>Letter</b><textarea id="text" rows="6" maxlength="1500" placeholder="Write your letter"></textarea><button id="letterBtn">Send letter</button></div><div id="list"></div></section>
+<section id="set"><div class="card"><b>Connect</b><p>Both of you enter each other's code.</p>
+<label>My code</label><div id="my" style="font-size:30px;font-weight:700;letter-spacing:3px;-webkit-user-select:all;user-select:all">....</div>
+<label>Partner's code</label><input id="pc" autocapitalize="characters" autocomplete="off"><button id="conn">Connect</button><p id="st"></p></div>
+<div class="card"><b>Settings</b><label>Your place</label><input id="mine" list="places"><datalist id="places"></datalist><button id="placeBtn">Save place</button>
+<label class="btn">Change widget photo<input id="decoy" type="file" accept="image/*" hidden></label><button id="addW">Add widget to Home Screen</button>
+<label>New password</label><input id="pw" type="password"><button id="pwBtn">Change password</button></div></section>
 <nav><button class="on" data-t="home">Home</button><button data-t="send">Photo</button><button data-t="letter">Letter</button><button data-t="set">Settings</button></nav></div>
 <div id="ov"><div id="box"></div></div>
 <script src="app.js"></script></body></html>
