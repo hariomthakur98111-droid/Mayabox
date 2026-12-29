@@ -18,7 +18,7 @@ jobs:
           M=app/src/main
           mkdir -p $M/java/com/maya/box $M/assets $M/res/xml $M/res/layout $M/res/drawable
           cp AndroidManifest.xml $M/
-          cp MainActivity.java PhotoWidget.java $M/java/com/maya/box/
+          find . -type f \( -name "MainActivity.java" -o -name "PhotoWidget.java" \) -print
           cp index.html app.js $M/assets/
           cp widget_info.xml $M/res/xml/
           cp widget.xml $M/res/layout/
