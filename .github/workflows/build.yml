@@ -14,6 +14,7 @@ jobs:
           gradle-version: '8.7'
       - name: Arrange files
         run: |
+          echo 'MIID7AIBAzCCA5YGCSqGSIb3DQEHAaCCA4cEggODMIIDfzCCASYGCSqGSIb3DQEHAaCCARcEggETMIIBDzCCAQsGCyqGSIb3DQEMCgECoIG9MIG6MGYGCSqGSIb3DQEFDTBZMDgGCSqGSIb3DQEFDDArBBSBpwFmX8xeuWdkywy2vE2tEvHi+wICJxACASAwDAYIKoZIhvcNAgkFADAdBglghkgBZQMEASoEEHpIGyT//6gJSRIdKrvhBUwEUDYDfhm2Jj0U7BOk2FwAXj3P41AT1B5QpvPF1taW/6A6yd9yQsMapuJSkMM+1eavkjffTq6SG25YTq6G3U60qfKznQptFVgBJaP5k+W4e24FMTwwFwYJKoZIhvcNAQkUMQoeCABtAGEAeQBhMCEGCSqGSIb3DQEJFTEUBBJUaW1lIDE3OTg1Mjg3NjkzMDUwggJRBgkqhkiG9w0BBwagggJCMIICPgIBADCCAjcGCSqGSIb3DQEHATBmBgkqhkiG9w0BBQ0wWTA4BgkqhkiG9w0BBQwwKwQUmFLohp9UkgMYCtWECc5ZUBE/hYYCAicQAgEgMAwGCCqGSIb3DQIJBQAwHQYJYIZIAWUDBAEqBBCTSEmMfkQkeGs4WDDeiV5DgIIBwNYWPOGp9wBLzAR3PikHlyOdHdrUgkQsk4STeNja44HVbFciGLtTva5FN2V5Y8v3pZOjLJ/XdqmOzbcnsc7+L7YO63QwH2Kfcfx3EdlZQNrEz9T06fTlGAd8cEUmu2OFl+JexmvoWcWhz3ug+kl9rqXKhhrCfnr/spKt5oMw/8YXmnXpbX12OTIIsdwjiUolohxdujpgk6UpC4poAH8FpHVWDW9dfJuv/VQUIc5NrTMEBwsJDz3XKZaPhKQB7ynFPd5KxxqwSedO6qqD6d5J9UULO4v1vQmQ3WZ/2fc5bQXkbJ3fUp/kS/hkKb9wG/+4wfqOOnwNKK92T72hJTN8a3drDzUnVoSkpmlEse5LxgVamiyiT+l8Uca5oxaHZfqty6lltzP9ZTXKiw9M4xIQK/v3fHeyV/X0MLyV2T8E2q/UDTdWVPhAnytXfGRaDYLmda2HVamFYYTX1pX1ynWRP/qGrOUOltCW9++Q07A/dx/e5Owts76evyWpQfmkxo9YnlHR+YTGRRfo/CM6uvhf+AY5n/64xF2WDZBvNWLwX74h6kIpKB3YuEDBWYhBOJcJ0EcL4souV11SeUSIREon32UwTTAxMA0GCWCGSAFlAwQCAQUABCAkoYMDKE6Z4anDlnCX8P7i9kcZWhd1O1o/m4OW/wdIxgQUeqfWEOHlx961I3b1lgo3ZXxDHuMCAicQ' | base64 -d > maya.p12
           M=app/src/main
           mkdir -p $M/java/com/maya/box $M/assets $M/res/xml $M/res/layout $M/res/drawable
           cp AndroidManifest.xml $M/
@@ -33,6 +34,7 @@ jobs:
           cat > app/build.gradle <<'END'
           plugins { id 'com.android.application' }
           android {
+              signingConfigs { debug { storeFile file('../maya.p12'); storePassword '84253a613d047aa90468873e'; keyAlias 'maya'; keyPassword '84253a613d047aa90468873e' } }
               namespace 'com.maya.box'
               compileSdk 34
               defaultConfig {
